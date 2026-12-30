@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Daftar & Bayaran 2027 | SK Satria Jaya, Kuching</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- html2pdf.js untuk penjanaan PDF A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Gaya Khas untuk Cetakan PDF A4 */
+        .a4-paper {
+            width: 210mm;
+            min-height: 296mm;
+            padding: 16mm 18mm;
+            margin: auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            box-sizing: border-box;
+            transform-origin: top left;
+        }
+
+        .a4-preview-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notifikasi Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header Rasmi SK Satria Jaya -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-4 gap-4">
+                <div class="flex items-center gap-3.5">
+                    <!-- Logo Rasmi SK Satria Jaya (SVG Berketepatan Tinggi) -->
+                    <div class="w-14 h-14 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-md border border-amber-300/60 shrink-0">
+                        <svg viewBox="0 0 220 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SK Satria Jaya">
+                            <!-- Garis Luar Buku Kuning -->
+                            <path d="M 28 24 Q 68 8 110 26 Q 152 8 192 24 L 200 162 Q 152 150 110 172 Q 68 150 20 162 Z" fill="#FACC15" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                            <!-- Halaman Atas Biru Langit -->
+                            <path d="M 35 32 Q 70 18 110 34 Q 150 18 185 32 L 188 86 L 110 54 L 32 86 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Halaman Bawah Ungu Gelap Kiri & Kanan -->
+                            <path d="M 32 86 L 94 74 L 78 154 Q 52 148 27 155 Z" fill="#3B1D74" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M 188 86 L 126 74 L 142 154 Q 168 148 193 155 Z" fill="#3B1D74" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Panah / Laluan Tengah Kuning -->
+                            <path d="M 110 54 L 180 84 L 126 74 L 142 154 L 110 164 L 78 154 L 94 74 L 40 84 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- Garis Tulisan Buku Kiri & Kanan -->
+                            <g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" fill="none">
+                                <path d="M 42 98 Q 52 95 62 98 T 82 98"/>
+                                <path d="M 40 110 Q 50 107 60 110 T 80 110"/>
+                                <path d="M 38 122 Q 48 119 58 122 T 78 122"/>
+                                <path d="M 36 134 Q 46 131 56 134 T 76 134"/>
+                                <path d="M 138 98 Q 148 95 158 98 T 178 98"/>
+                                <path d="M 140 110 Q 150 107 160 110 T 180 110"/>
+                                <path d="M 142 122 Q 152 119 162 122 T 182 122"/>
+                                <path d="M 144 134 Q 154 131 164 134 T 184 134"/>
+                            </g>
+                            <!-- Teks Melengkung S. K. SATRIA JAYA -->
+                            <defs>
+                                <path id="headerLogoArc" d="M 44 68 Q 110 34 176 68"/>
+                            </defs>
+                            <text fill="#0F172A" font-family="Arial, sans-serif" font-weight="900" font-size="14.5" letter-spacing="0.8">
+                                <textPath href="#headerLogoArc" startOffset="50%" text-anchor="middle">S. K. SATRIA JAYA</textPath>
+                            </text>
+                            <!-- Skrol Bawah Putih & Merah -->
+                            <path d="M 16 154 Q 64 144 110 164 Q 156 144 204 154 L 208 176 Q 156 164 110 186 Q 64 164 12 176 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M 12 162 Q 64 152 110 172 Q 156 152 208 162 L 208 182 Q 156 170 110 192 Q 64 170 12 182 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M 12 182 Q 64 170 110 192 Q 156 170 208 182 L 206 188 Q 156 176 110 197 Q 64 176 14 188 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                            <text x="110" y="177" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-weight="900" font-size="8.2" letter-spacing="0.3">USAHA ASAS KECEMERLANGAN</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight uppercase">SK Satria Jaya, Kuching</h1>
+                        <p class="text-xs text-blue-200">Portal Pra-Pendaftaran & Keperluan Persekolahan <strong class="text-amber-300">Tahun 5 Zamrud (2027)</strong></p>
+                    </div>
+                </div>
+
+                <!-- Tab Navigasi -->
+                <nav class="flex bg-blue-950/60 p-1.5 rounded-xl border border-blue-700/50 w-full sm:w-auto justify-center gap-1">
+                    <button onclick="switchTab('form')" id="tab-form" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-950 shadow-sm flex items-center justify-center gap-2 min-h-[42px]">
+                        <i class="fas fa-file-signature"></i>
+                        <span>Borang</span>
+                    </button>
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 min-h-[42px]">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Dashboard Guru</span>
+                    </button>
+                    <button onclick="switchTab('settings')" id="tab-settings" class="flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 min-h-[42px]" title="Tetapan & Google Sheets">
+                        <i class="fas fa-cog"></i>
+                        <span class="hidden md:inline">Tetapan & Sheets</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================== -->
+        <!-- SEKSYEN 1: BORANG PILIHAN BAYARAN IBU BAPA -->
+        <!-- ========================================== -->
+        <section id="view-form" class="space-y-6">
+            <!-- Makluman Hari Pendaftaran -->
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-calendar-check text-amber-600 text-xl mt-0.5"></i>
+                    <div class="text-xs sm:text-sm text-amber-950">
+                        <p class="font-bold">Hari Pendaftaran & Bayaran Tunai: 31 Disember 2026 (Khamis), Jam 8.00 Pagi</p>
+                        <p class="text-amber-800 mt-0.5">Sila pilih keperluan anak anda di bawah untuk menjana <strong>Borang Rumusan (PDF A4)</strong> dan hantar ke WhatsApp Guru Kelas sebelum hadir membuat bayaran tunai.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800">Borang Pilihan Keperluan & Sumbangan PIBG 2027 (Kelas 5 Zamrud)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Ruj: SKSJ.100-13/1/3 Jld. 4 | Bayaran Tunai Kepada Guru Kelas 5 Zamrud</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+                        <i class="fas fa-money-bill-wave"></i> Mod Bayaran: Tunai
+                    </span>
+                </div>
+
+                <form id="registrationForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-8">
+                    <!-- Bahagian A: Maklumat Murid -->
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-blue-900 mb-4 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-extrabold">1</span>
+                            Maklumat Murid & Penjaga (Tahun 5 Zamrud)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label class="block text-sm font-medium text-slate-700 mb-1.5">Pilih Nama Penuh Murid (5 Zamrud) <span class="text-red-500">*</span></label>
+                                <select id="studentName" required onchange="onStudentNameChange()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 uppercase text-sm sm:text-base bg-white font-semibold text-slate-800 transition min-h-[46px]">
+                                    <option value="">-- SILA PILIH NAMA MURID --</option>
+                                    <option value="ALLIOT TINGGANG MERING JOK">ALLIOT TINGGANG MERING JOK</option>
+                                    <option value="AMEERA ZETTYSHA KHAN BINTI ROBIYEL">AMEERA ZETTYSHA KHAN BINTI ROBIYEL</option>
+                                    <option value="ARYA AURORA ANAK JURIEL">ARYA AURORA ANAK JURIEL</option>
+                                    <option value="ASHE PECK BIN ALPHAOUS ERICE">ASHE PECK BIN ALPHAOUS ERICE</option>
+                                    <option value="ASHLYNN QUETELLA ANAK MARKOS">ASHLYNN QUETELLA ANAK MARKOS</option>
+                                    <option value="DANISHA QASDINA HAFIYA BINTI MOHAMAD HAIRIE">DANISHA QASDINA HAFIYA BINTI MOHAMAD HAIRIE</option>
+                                    <option value="DAVYN KANA ANAK TONNY">DAVYN KANA ANAK TONNY</option>
+                                    <option value="ETHAN GAYAN ANAK LUKE SAKALAI">ETHAN GAYAN ANAK LUKE SAKALAI</option>
+                                    <option value="ETHAN MASON ANAK JEFFREYSON">ETHAN MASON ANAK JEFFREYSON</option>
+                                    <option value="FATEHA EL ZAHRA BINTI AHMAD FADZRUL">FATEHA EL ZAHRA BINTI AHMAD FADZRUL</option>
+                                    <option value="HARITH MIKAEL BIN HALMY">HARITH MIKAEL BIN HALMY</option>
+                                    <option value="IAN ISAAC SABA ANAK TONY">IAN ISAAC SABA ANAK TONY</option>
+                                    <option value="ISAAC ANAK JOHN BRIAN">ISAAC ANAK JOHN BRIAN</option>
+                                    <option value="IVAN ANAK ADELADE">IVAN ANAK ADELADE</option>
+                                    <option value="JASON ANAK HELARCIUS">JASON ANAK HELARCIUS</option>
+                                    <option value="KHAWLAH AAFIA BINTI EZAT FAHMY">KHAWLAH AAFIA BINTI EZAT FAHMY</option>
+                                    <option value="LIAM BRUWAN PETERSON JOSEPH">LIAM BRUWAN PETERSON JOSEPH</option>
+                                    <option value="MUHAMMAD NAQIB RAYYAN BIN MOHD NAJIB">MUHAMMAD NAQIB RAYYAN BIN MOHD NAJIB</option>
+                                    <option value="MUHAMMAD SUFYAN BIN SULAIMAN">MUHAMMAD SUFYAN BIN SULAIMAN</option>
+                                    <option value="NATHAN MOH JIN ER">NATHAN MOH JIN ER</option>
+                                    <option value="NURADIA ALEAYA ANAK SUZIKA">NURADIA ALEAYA ANAK SUZIKA</option>
+                                    <option value="NURIN IFFAH BINTI MOHAMAD ADAM">NURIN IFFAH BINTI MOHAMAD ADAM</option>
+                                    <option value="NURKAYLA BROGA BINTI BOB HAZLI">NURKAYLA BROGA BINTI BOB HAZLI</option>
+                                    <option value="QAIDAH KHALISHA HUSNA BINTI HANAFIE">QAIDAH KHALISHA HUSNA BINTI HANAFIE</option>
+                                    <option value="SHAHIMAN MUAZZAM BIN SHAHRULNIZAM">SHAHIMAN MUAZZAM BIN SHAHRULNIZAM</option>
+                                    <option value="SHARMAINE SEMAN">SHARMAINE SEMAN</option>
+                                    <option value="TASNEEM HUMAIRA BINTI MOHD BASRI">TASNEEM HUMAIRA BINTI MOHD BASRI</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1.5">Tahun & Kelas (2027) <span class="text-red-500">*</span></label>
+                                <input type="hidden" id="studentYear" value="Tahun 5">
+                                <select id="studentClass" required onchange="updateTeacherInfo()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-100 text-sm sm:text-base font-bold text-blue-950 transition min-h-[46px]">
+                                    <option value="Zamrud" selected>Tahun 5 Zamrud</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1.5">Agama Murid (Untuk Pilihan Buku) <span class="text-red-500">*</span></label>
+                                <select id="studentReligion" required onchange="onYearOrReligionChange()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm sm:text-base bg-white transition min-h-[46px]">
+                                    <option value="Islam">Islam</option>
+                                    <option value="Bukan Islam">Bukan Islam (Moral)</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label class="block text-sm font-medium text-slate-700 mb-1.5">No. Telefon WhatsApp Ibu Bapa / Penjaga <span class="text-red-500">*</span></label>
+                                <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                                    <input type="tel" inputmode="tel" id="parentPhone" required placeholder="Contoh: 0138899001" 
+                                        class="w-full sm:w-72 px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base transition min-h-[46px]">
+                                    <span class="text-xs text-slate-500"><i class="fab fa-whatsapp text-emerald-600 mr-1"></i>Resit rasmi akan dihantar oleh Guru Kelas ke nombor ini selepas bayaran tunai diterima.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Guru Kelas & Guru Pendamping Automatik -->
+                        <div id="teacherBanner" class="hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                            <div class="flex items-start sm:items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-800 text-white flex items-center justify-center font-bold shrink-0 mt-0.5 sm:mt-0">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-blue-700 font-semibold uppercase tracking-wide" id="assignedClassTitle">Guru Kelas & Guru Pendamping (2027)</p>
+                                    <p id="assignedTeacherName" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
+                                    <p id="assignedAssistantName" class="text-xs text-slate-600 mt-0.5">-</p>
+                                </div>
+                            </div>
+                            <span id="assignedCoordinator" class="text-xs font-medium bg-white px-3 py-1.5 rounded-lg border border-blue-200 text-blue-900 self-start sm:self-center shrink-0"></span>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Bahagian B: Senarai Pilihan Bayaran Mengikut Tahun -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-blue-900 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-extrabold">2</span>
+                                    Senarai Bayaran PIBG, Keperluan & Buku Kerja (<span id="selectedYearLabel" class="text-indigo-700">Tahun 5 Zamrud</span>)
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1">Tandakan kotak pada item yang ingin dibeli/dibayar. Item bertanda <strong>*</strong> adalah pilihan / jika perlu sahaja.</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <button type="button" onclick="toggleAllItems(true)" class="text-xs font-semibold text-blue-700 hover:text-blue-900 underline">
+                                    Pilih Semua
+                                </button>
+                                <button type="button" onclick="toggleAllItems(false)" class="text-xs font-semibold text-slate-500 hover:text-slate-700 underline">
+                                    Kosongkan
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-xs">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                                        <th class="p-3 sm:p-3.5 w-12 text-center">Pilih</th>
+                                        <th class="p-3 sm:p-3.5">Perkara / Keterangan Item</th>
+                                        <th class="p-3 sm:p-3.5 text-right whitespace-nowrap">Harga (RM)</th>
+                                        <th class="p-3 sm:p-3.5 w-20 sm:w-24 text-center">Kuantiti</th>
+                                        <th class="p-3 sm:p-3.5 text-right whitespace-nowrap">Jumlah (RM)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feeItemsBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                    <!-- Item dijana secara dinamik oleh JS mengikut Tahun -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bahagian C: Ringkasan & Catatan -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div class="lg:col-span-2 space-y-4">
+                            <h4 class="font-bold text-slate-800 text-sm">Catatan Tambahan Kepada Guru Kelas (Jika Ada)</h4>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">Contoh: Saiz Baju PJ (S/M/L/XL), Bayaran Ansuran, atau Sumbangan PIBG telah dibayar melalui anak sulung</label>
+                                <textarea id="parentNotes" rows="3" placeholder="Contoh: Baju PJ saiz M (1 helai). Sumbangan PIBG RM20 sudah dibayar melalui kakak di Tahun 4 Bestari." 
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
+                                <i class="fas fa-hand-holding-usd text-emerald-600 text-base"></i>
+                                <span>Semua bayaran hendaklah dijelaskan secara <strong>TUNAI</strong> kepada Guru Kelas pada hari pendaftaran.</span>
+                            </div>
+                        </div>
+
+                        <!-- Kotak Jumlah Keseluruhan -->
+                        <div class="bg-blue-950 text-white p-5 rounded-xl flex flex-col justify-between shadow-md">
+                            <div>
+                                <p class="text-xs text-blue-200 uppercase tracking-wider font-medium">Anggaran Jumlah Bayaran Tunai</p>
+                                <div class="text-3xl sm:text-4xl font-extrabold mt-1 tracking-tight text-amber-400">
+                                    RM <span id="grandTotalDisplay">0.00</span>
+                                </div>
+                                <p id="selectedCountText" class="text-xs text-blue-200 mt-1">0 item dipilih</p>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Jana Borang Rumusan & Hantar</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SEKSYEN 2: PRATONTON DOKUMEN A4 & WHATSAPP -->
+        <!-- ========================================== -->
+        <section id="view-receipt" class="hidden space-y-6">
+            <!-- Bar Tindakan Pantas (Berubah ikut peranan: Rumusan Ibu Bapa vs Resit Rasmi Guru) -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="docStatusIcon" class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div>
+                        <h2 id="docBannerTitle" class="text-base sm:text-lg font-bold text-slate-800">Borang Rumusan Bayaran Tunai Sedia!</h2>
+                        <p id="docBannerSubtitle" class="text-xs sm:text-sm text-slate-500">Sila muat turun PDF A4 ini dan tekan butang hijau untuk hantar terus ke WhatsApp Guru Kelas.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
+                    <button onclick="downloadPDF()" class="flex-1 sm:flex-none bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fas fa-download"></i>
+                        <span>Muat Turun PDF (A4)</span>
+                    </button>
+
+                    <!-- Butang Kongsi Fail PDF Terus ke WhatsApp (Web Share API + Fallback Desktop) -->
+                    <button onclick="sharePDFToWhatsApp()" id="btnSharePdfWa"
+                        class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span id="waDirectBtnLabel">Kongsi Fail PDF ke WhatsApp</span>
+                    </button>
+
+                    <!-- Butang WhatsApp Terus ke Nombor Penerima (Tanpa Cari Kenalan) -->
+                    <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden flex-1 sm:flex-none bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                        <span id="waDirectPhoneBtnLabel">WhatsApp Terus</span>
+                    </a>
+
+                    <button onclick="copyWhatsAppTextFallback()" title="Salin Teks Ringkasan" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2.5 rounded-xl transition text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fas fa-copy"></i>
+                        <span class="hidden sm:inline">Salin Teks</span>
+                    </button>
+
+                    <button onclick="backFromDocumentView()" id="btnBackFromDoc" class="w-full sm:w-auto bg-blue-50 hover:bg-blue-100 text-blue-900 font-semibold px-4 py-2.5 rounded-xl transition text-xs sm:text-sm">
+                        Daftar Murid Lain
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nota Panduan Hantar PDF -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-3 text-xs text-emerald-900">
+                <i class="fas fa-lightbulb text-amber-500 text-lg mt-0.5 shrink-0"></i>
+                <div>
+                    <p class="font-bold">Tip Pantas Hantar ke WhatsApp di Telefon Pintar:</p>
+                    <p class="mt-0.5 text-emerald-800">
+                        1. <strong>Hantar Fail PDF Rasmi:</strong> Tekan butang <strong>"Hantar Fail PDF..."</strong> (nombor telefon penerima akan disalin secara automatik ke papan keratan/<em>clipboard</em> &mdash; anda hanya perlu tekan <strong>Tampal / Paste</strong> pada kotak carian WhatsApp!).<br>
+                        2. <strong>Buka Chat Terus Tanpa Cari Kenalan:</strong> Tekan butang <strong>"WhatsApp Terus"</strong> untuk terus masuk ke ruang sembang penerima bersama ringkasan resit rasmi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paparan Kertas A4 (Untuk Dijana ke PDF) -->
+            <div id="a4PreviewWrapper" class="a4-preview-wrapper bg-slate-200/80 p-3 sm:p-8 rounded-2xl border border-slate-300 flex justify-center">
+                <div id="a4ScaleBox" class="overflow-hidden flex justify-center">
+                <div id="receiptA4Content" class="a4-paper text-slate-800 relative flex flex-col justify-between">
+                    <div>
+                        <!-- Header Rasmi PIBG SK Satria Jaya -->
+                        <div class="border-b-2 border-slate-900 pb-3 mb-5 flex justify-between items-start gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <!-- Logo Rasmi Sekolah pada Dokumen PDF A4 -->
+                                <div class="w-16 h-16 flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 220 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M 28 24 Q 68 8 110 26 Q 152 8 192 24 L 200 162 Q 152 150 110 172 Q 68 150 20 162 Z" fill="#FACC15" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                                        <path d="M 35 32 Q 70 18 110 34 Q 150 18 185 32 L 188 86 L 110 54 L 32 86 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 32 86 L 94 74 L 78 154 Q 52 148 27 155 Z" fill="#3B1D74" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 188 86 L 126 74 L 142 154 Q 168 148 193 155 Z" fill="#3B1D74" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 110 54 L 180 84 L 126 74 L 142 154 L 110 164 L 78 154 L 94 74 L 40 84 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+                                        <g stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" fill="none">
+                                            <path d="M 42 98 Q 52 95 62 98 T 82 98"/>
+                                            <path d="M 40 110 Q 50 107 60 110 T 80 110"/>
+                                            <path d="M 38 122 Q 48 119 58 122 T 78 122"/>
+                                            <path d="M 36 134 Q 46 131 56 134 T 76 134"/>
+                                            <path d="M 138 98 Q 148 95 158 98 T 178 98"/>
+                                            <path d="M 140 110 Q 150 107 160 110 T 180 110"/>
+                                            <path d="M 142 122 Q 152 119 162 122 T 182 122"/>
+                                            <path d="M 144 134 Q 154 131 164 134 T 184 134"/>
+                                        </g>
+                                        <defs>
+                                            <path id="pdfLogoArc" d="M 44 68 Q 110 34 176 68"/>
+                                        </defs>
+                                        <text fill="#0F172A" font-family="Arial, sans-serif" font-weight="900" font-size="14.5" letter-spacing="0.8">
+                                            <textPath href="#pdfLogoArc" startOffset="50%" text-anchor="middle">S. K. SATRIA JAYA</textPath>
+                                        </text>
+                                        <path d="M 16 154 Q 64 144 110 164 Q 156 144 204 154 L 208 176 Q 156 164 110 186 Q 64 164 12 176 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 12 162 Q 64 152 110 172 Q 156 152 208 162 L 208 182 Q 156 170 110 192 Q 64 170 12 182 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                                        <path d="M 12 182 Q 64 170 110 192 Q 156 170 208 182 L 206 188 Q 156 176 110 197 Q 64 176 14 188 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                                        <text x="110" y="177" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-weight="900" font-size="8.2" letter-spacing="0.3">USAHA ASAS KECEMERLANGAN</text>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Persatuan Ibu Bapa dan Guru</p>
+                                    <h1 class="text-lg font-extrabold uppercase tracking-tight text-slate-950 leading-tight">Sekolah Kebangsaan Satria Jaya</h1>
+                                    <p class="text-[11px] text-slate-600">Lorong A, Taman Satria Jaya, BDC Stampin, 93350 Kuching, Sarawak</p>
+                                    <p class="text-[11px] text-slate-600">No. Tel: 011-57768250 | Emel: yba1203@moe.edu.com</p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span id="docBadgeType" class="inline-block bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3 py-1 uppercase tracking-wider mb-1 rounded-xs">Borang Rumusan</span>
+                                <p class="text-[11px] text-slate-600">No. Ruj: <strong id="recNo" class="text-slate-900">SKSJ-2027-001</strong></p>
+                                <p class="text-[11px] text-slate-600">Tarikh Jana: <strong id="recDate" class="text-slate-900">04/12/2026</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-4">
+                            <h2 id="docMainHeading" class="text-sm font-extrabold uppercase underline tracking-wide text-slate-900">
+                                Senarai Pilihan Sumbangan Khas PIBG & Keperluan Persekolahan Tahun 2027
+                            </h2>
+                            <p id="docSubHeading" class="text-[11px] text-slate-600 mt-0.5">
+                                (Sila kemukakan borang ini kepada Guru Kelas semasa membuat bayaran tunai pada 31 Disember 2026)
+                            </p>
+                        </div>
+
+                        <!-- Maklumat Murid -->
+                        <div class="bg-slate-50 border border-slate-300 rounded-md p-3.5 mb-4 text-xs">
+                            <div class="grid grid-cols-2 gap-y-2.5 gap-x-6">
+                                <div class="col-span-2 sm:col-span-1">
+                                    <span class="text-slate-500 text-[11px] block">Nama Penuh Murid:</span>
+                                    <strong id="recName" class="text-xs uppercase text-slate-950">-</strong>
+                                </div>
+                                <div class="col-span-2 sm:col-span-1">
+                                    <span class="text-slate-500 text-[11px] block">Tahun & Kelas (Sesi 2027):</span>
+                                    <strong id="recClass" class="text-xs text-slate-950">-</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 text-[11px] block">No. Telefon Penjaga (WhatsApp):</span>
+                                    <strong id="recPhone" class="text-xs text-slate-950">-</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 text-[11px] block">Kaedah & Status Bayaran:</span>
+                                    <strong id="recStatusText" class="text-xs text-amber-700 uppercase">TUNAI - BELUM DIBAYAR</strong>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="text-slate-500 text-[11px] block">Guru Kelas & Guru Pendamping Bertugas:</span>
+                                    <strong id="recTeacher" class="text-xs text-slate-950">-</strong>
+                                </div>
+                            </div>
+                            <div id="recNotesBox" class="mt-2.5 pt-2 border-t border-slate-200 hidden">
+                                <span class="text-slate-500 text-[11px]">Catatan Penjaga: </span>
+                                <span id="recNotes" class="text-xs font-medium text-slate-800 italic">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Jadual Item Bayaran -->
+                        <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-900">
+                                    <th class="border border-slate-400 p-2 text-center w-10">Bil</th>
+                                    <th class="border border-slate-400 p-2 text-left">Perkara / Keperluan & Buku Kerja</th>
+                                    <th class="border border-slate-400 p-2 text-right w-24">Harga (RM)</th>
+                                    <th class="border border-slate-400 p-2 text-center w-16">Kuantiti</th>
+                                    <th class="border border-slate-400 p-2 text-right w-28">Jumlah (RM)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recItemsTable">
+                                <!-- Item akan dimasukkan oleh JS -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-slate-100 font-extrabold text-sm">
+                                    <td colspan="4" id="recTotalLabel" class="border border-slate-400 p-2 text-right uppercase text-xs">Jumlah Keseluruhan Perlu Dibayar Tunai (RM)</td>
+                                    <td id="recTotal" class="border border-slate-400 p-2 text-right text-blue-950">0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Bahagian Bawah Kertas A4 (Nota & Pengesahan) -->
+                    <div>
+                        <div class="text-[11px] text-slate-600 space-y-1 mb-6 bg-slate-50 p-3 rounded border border-slate-200">
+                            <p class="font-bold text-slate-800">Makluman Penting PIBG SK Satria Jaya:</p>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li>Pendaftaran fizikal dan bayaran tunai diadakan pada <strong>31 Disember 2026 (Khamis) jam 8.00 pagi</strong> kepada guru kelas masing-masing.</li>
+                                <li>Sekiranya ibu bapa/penjaga tidak dapat menjelaskan bayaran penuh pada hari tersebut, sila maklumkan kepada guru kelas bertugas untuk bayaran secara ansuran atau bulan berikutnya.</li>
+                                <li>Resit rasmi akan dikeluarkan oleh Guru Kelas setelah bayaran tunai diterima.</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex justify-between items-end pt-4 border-t border-dashed border-slate-400 text-xs">
+                            <div>
+                                <p class="text-slate-500 text-[11px]">Disediakan / Disahkan Oleh:</p>
+                                <p id="recFooterSign" class="font-bold text-slate-900 mt-1">Sistem Pra-Pendaftaran PIBG SKSJ</p>
+                                <p id="recPaidDateDisplay" class="text-[11px] text-slate-500 mt-0.5"></p>
+                            </div>
+                            <div class="text-right">
+                                <span id="recStampBadge" class="inline-block border-2 border-amber-600 text-amber-700 font-extrabold px-3 py-1 rounded uppercase tracking-widest text-xs">
+                                    MENUNGGU BAYARAN TUNAI
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SEKSYEN 3: DASHBOARD GURU KELAS            -->
+        <!-- ========================================== -->
+        <section id="view-dashboard" class="hidden space-y-6">
+            <!-- Kad Statistik -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase">Murid Daftar</p>
+                        <h3 id="statTotalStudents" class="text-xl sm:text-2xl font-extrabold text-slate-800">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase">Tunai (Lunas)</p>
+                        <h3 id="statPaidCollection" class="text-lg sm:text-2xl font-extrabold text-emerald-700">RM 0.00</h3>
+                        <p id="statPaidCount" class="text-[10px] sm:text-[11px] text-slate-400">0 murid selesai</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase">Belum Bayar</p>
+                        <h3 id="statPendingCollection" class="text-lg sm:text-2xl font-extrabold text-amber-600">RM 0.00</h3>
+                        <p id="statPendingCount" class="text-[10px] sm:text-[11px] text-slate-400">0 murid menunggu</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase">Pangkalan Data</p>
+                        <h3 id="statSheetStatus" class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Simulasi Tempatan</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jadual Senarai Murid -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-5 border-b border-slate-200 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800">Senarai Pra-Pendaftaran & Pengesahan Tunai Guru Kelas</h2>
+                        <p class="text-xs text-slate-500">Klik <strong>"Terima Tunai & Resit"</strong> apabila ibu bapa membuat bayaran, kemudian hantar resit terus ke WhatsApp penjaga.</p>
+                    </div>
+
+                    <!-- Penapis & Eksport -->
+                    <div class="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
+                        <button onclick="openResetSystemModal()" title="Padam semua rekod ujian & mula semula dari 0" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fas fa-broom"></i>
+                            <span>Set Semula (0)</span>
+                        </button>
+
+                        <button onclick="lockDashboard()" title="Kunci semula Dashboard Guru" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fas fa-lock"></i>
+                            <span>Kunci</span>
+                        </button>
+
+                        <button onclick="syncFromGoogleSheets()" id="btnSyncSheets" class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Segerak Sheets</span>
+                        </button>
+
+                        <div class="relative flex-grow sm:flex-grow-0">
+                            <i class="fas fa-search absolute left-3.5 top-2.5 text-slate-400 text-sm"></i>
+                            <input type="text" id="searchInput" onkeyup="renderDashboard()" placeholder="Cari nama murid / guru..." 
+                                class="pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm w-full sm:w-48 focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <select id="filterYear" onchange="renderDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold">
+                            <option value="Tahun 5" selected>Tahun 5</option>
+                            <option value="ALL">Semua Tahun</option>
+                        </select>
+
+                        <select id="filterClass" onchange="renderDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold">
+                            <option value="Zamrud" selected>Zamrud</option>
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
+
+                        <select id="filterStatus" onchange="renderDashboard()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                            <option value="ALL">Semua Status</option>
+                            <option value="BELUM BAYAR">Belum Bayar</option>
+                            <option value="LUNAS">Telah Dibayar (Lunas)</option>
+                        </select>
+
+                        <button onclick="exportToCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl transition flex items-center gap-2">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Eksport CSV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paparan Kad Responsif (Telefon Pintar & Tablet Kecil) -->
+                <div id="dashboardMobileCards" class="block lg:hidden divide-y divide-slate-200">
+                    <!-- Kad murid dipaparkan di sini pada skrin HP/Tablet -->
+                </div>
+
+                <!-- Paparan Jadual Penuh (Laptop & Desktop) -->
+                <div class="hidden lg:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4">No. Ruj & Tarikh</th>
+                                <th class="p-4">Murid & Tahun/Kelas</th>
+                                <th class="p-4">Item Dipilih</th>
+                                <th class="p-4 text-right">Jumlah (RM)</th>
+                                <th class="p-4 text-center">Status Bayaran</th>
+                                <th class="p-4 text-center">Tindakan Guru Kelas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardTableBody" class="divide-y divide-slate-200 text-sm">
+                            <!-- Rekod murid dipaparkan di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SEKSYEN 4: TETAPAN GOOGLE SHEETS & GURU    -->
+        <!-- ========================================== -->
+        <section id="view-settings" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-table text-emerald-600"></i>
+                        Integrasi Google Sheets (Simpan & Kemaskini Status Bayaran Tunai)
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Skrip Google Apps Script di bawah menyokong penyimpanan rekod baharu daripada ibu bapa serta kemaskini status <strong>LUNAS</strong> apabila guru kelas menerima bayaran tunai.
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">1. URL Google Apps Script Web App</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="url" id="googleSheetUrlInput" placeholder="https://script.google.com/macros/s/AKfycbx.../exec" 
+                                class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500">
+                            <button onclick="saveSheetUrl()" class="bg-blue-900 hover:bg-blue-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+                                Simpan & Segerak
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kod Apps Script -->
+                    <div class="bg-slate-900 text-slate-100 p-5 rounded-xl space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Kod Google Apps Script (Salin & Tampal ke Extensions &rarr; Apps Script)</span>
+                            <button onclick="copyAppsScript()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg text-white flex items-center gap-1.5 transition">
+                                <i class="fas fa-copy"></i> Salin Kod
+                            </button>
+                        </div>
+                        <pre id="appsScriptCode" class="text-xs font-mono text-emerald-300 overflow-x-auto p-3 bg-slate-950 rounded-lg leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var payload = JSON.parse(e.postData.contents);
+  
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["No Rujukan", "Tarikh Daftar", "Nama Murid", "Tahun", "Kelas", "No Tel Penjaga", "Item Dipilih", "Jumlah (RM)", "Status Bayaran", "Tarikh Bayar Tunai", "Guru Kelas", "Guru Pendamping", "JSON_DATA"]);
+  }
+  
+  // Jika tindakan adalah kemaskini status bayaran tunai (LUNAS)
+  if (payload.action === "MARK_PAID") {
+    var rows = sheet.getDataRange().getValues();
+    for (var i = 1; i < rows.length; i++) {
+      if (rows[i][0] === payload.receiptNo) {
+        sheet.getRange(i + 1, 9).setValue("LUNAS");
+        sheet.getRange(i + 1, 10).setValue(payload.paidDate);
+        sheet.getRange(i + 1, 13).setValue(JSON.stringify(payload.record));
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({"status": "updated"})).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Jika tindakan adalah padam rekod
+  if (payload.action === "DELETE_RECORD") {
+    var rowsDel = sheet.getDataRange().getValues();
+    for (var j = rowsDel.length - 1; j >= 1; j--) {
+      if (rowsDel[j][0] === payload.receiptNo) {
+        sheet.deleteRow(j + 1);
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({"status": "deleted"})).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Jika tindakan adalah set semula semua rekod (kosongkan helaian)
+  if (payload.action === "CLEAR_ALL") {
+    var lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      sheet.deleteRows(2, lastRow - 1);
+    }
+    return ContentService.createTextOutput(JSON.stringify({"status": "cleared"})).setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  // Tambah rekod pra-pendaftaran baharu
+  sheet.appendRow([
+    payload.receiptNo,
+    payload.date,
+    payload.studentName,
+    payload.studentYear,
+    payload.studentClass,
+    "'" + payload.parentPhone,
+    payload.itemsSummary,
+    payload.totalAmount,
+    payload.paymentStatus,
+    payload.paidDate || "-",
+    payload.teacherName,
+    payload.assistantTeacher || "-",
+    JSON.stringify(payload)
+  ]);
+  
+  return ContentService.createTextOutput(JSON.stringify({"status": "success"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var records = [];
+  for (var i = 1; i < rows.length; i++) {
+    if (rows[i][12]) {
+      try { records.push(JSON.parse(rows[i][12])); } catch(err) {}
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify(records.reverse())).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Kata Laluan Dashboard Guru -->
+    <div id="teacherAuthModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
+            <div class="bg-blue-950 text-white p-5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-blue-950 flex items-center justify-center font-bold text-lg shrink-0">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base">Akses Terhad Guru Kelas</h3>
+                    <p class="text-xs text-blue-200">Masukkan kata laluan untuk meneruskan</p>
+                </div>
+            </div>
+            <form onsubmit="verifyTeacherPassword(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Laluan Dashboard Guru</label>
+                    <input type="password" id="teacherPasswordInput" required placeholder="Masukkan kata laluan..." 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
+                    <p id="teacherAuthError" class="hidden text-xs text-rose-600 font-medium mt-1.5">
+                        <i class="fas fa-exclamation-circle mr-1"></i>Kata laluan tidak sah. Sila cuba lagi.
+                    </p>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeTeacherAuthModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fas fa-unlock-alt"></i>
+                        <span>Log Masuk</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pengesahan Padam Rekod -->
+    <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
+            <div class="bg-rose-700 text-white p-5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center font-bold text-lg shrink-0">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base">Padam Rekod Murid?</h3>
+                    <p class="text-xs text-rose-100">Tindakan ini tidak boleh dikembalikan</p>
+                </div>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Adakah anda pasti mahu memadam rekod pendaftaran bagi <strong id="deleteStudentNameLabel" class="text-slate-950">-</strong> (<span id="deleteReceiptNoLabel" class="font-mono text-xs text-rose-700">-</span>)?
+                </p>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Batal
+                    </button>
+                    <button type="button" onclick="confirmDeleteRecord()" id="btnConfirmDelete" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fas fa-trash"></i>
+                        <span>Ya, Padam Rekod</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pengesahan Set Semula Sistem (Kosongkan Semua & Mula dari 0) -->
+    <div id="resetSystemModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden">
+            <div class="bg-rose-800 text-white p-5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center font-bold text-lg shrink-0">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base">Set Semula Sistem (Mula 0)?</h3>
+                    <p class="text-xs text-rose-100">Semua rekod ujian akan dibersihkan</p>
+                </div>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Semua rekod murid dalam Dashboard Guru dan Google Sheets akan dipadam sepenuhnya, dan nombor resit seterusnya akan bermula semula dari <strong>SKSJ-2027-001</strong>.
+                </p>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeResetSystemModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Batal
+                    </button>
+                    <button type="button" onclick="confirmResetSystem()" id="btnConfirmResetSystem" class="bg-rose-700 hover:bg-rose-800 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fas fa-check"></i>
+                        <span>Ya, Kosongkan Semua</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026/2027 Persatuan Ibu Bapa dan Guru (PIBG) Sekolah Kebangsaan Satria Jaya, Kuching, Sarawak.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // 1. DATA RASMI BAYARAN SK SATRIA JAYA (TAHUN 1 - 6)
+        // ==========================================
+        const FEE_DATA_BY_YEAR = {
+            'Tahun 1': [
+                { id: 't1_1', name: 'Buku Peraturan Sekolah', price: 4.00, defaultChecked: true, allowQty: false },
+                { id: 't1_3', name: 'Buku Rekod NILAM', price: 3.50, defaultChecked: true, allowQty: false },
+                { id: 't1_4', name: 'Fail Peribadi', price: 4.00, defaultChecked: true, allowQty: false },
+                { id: 't1_5', name: 'Baju (T) Pendidikan Jasmani', price: 25.00, defaultChecked: true, allowQty: true },
+                { id: 't1_6', name: 'Seluar Pendidikan Jasmani', price: 25.00, defaultChecked: true, allowQty: true },
+                { id: 't1_7', name: 'Tag Nama Kain Berlogo (3 keping)', price: 6.50, defaultChecked: true, allowQty: true },
+                { id: 't1_8', name: 'Tali Leher* (Pilihan murid bertudung)', price: 15.00, defaultChecked: true, allowQty: true },
+                { id: 't1_9', name: 'Program Transisi Tahun 1', price: 12.00, defaultChecked: true, allowQty: false },
+                { id: 't1_10', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't1_bk1', name: 'Buku Kerja: Modul Transisi', price: 6.90, defaultChecked: true, allowQty: false }
+            ],
+            'Tahun 2': [
+                { id: 't2_2', name: 'Buku Rekod NILAM* (Jika perlu)', price: 3.50, defaultChecked: false, allowQty: false },
+                { id: 't2_3', name: 'Baju (T) Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't2_4', name: 'Seluar Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't2_5', name: 'Tag Nama Kain Berlogo (3 keping)* (Jika perlu)', price: 6.50, defaultChecked: false, allowQty: true },
+                { id: 't2_6', name: 'Tali Leher* (Jika perlu)', price: 15.00, defaultChecked: false, allowQty: true },
+                { id: 't2_7', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't2_bk1', name: 'Buku Kerja: Superminds Workbook', price: 14.90, defaultChecked: true, allowQty: false },
+                { id: 't2_bk2', name: 'Buku Kerja: Sains', price: 8.30, defaultChecked: true, allowQty: false }
+            ],
+            'Tahun 3': [
+                { id: 't3_2', name: 'Buku Rekod NILAM* (Jika perlu)', price: 3.50, defaultChecked: false, allowQty: false },
+                { id: 't3_3', name: 'Baju (T) Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't3_4', name: 'Seluar Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't3_5', name: 'Tag Nama Kain Berlogo (3 keping)* (Jika perlu)', price: 6.50, defaultChecked: false, allowQty: true },
+                { id: 't3_6', name: 'Tali Leher* (Jika perlu)', price: 15.00, defaultChecked: false, allowQty: true },
+                { id: 't3_7', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't3_bk1', name: 'Buku Kerja: Get Smart Plus 3 Workbook', price: 16.00, defaultChecked: true, allowQty: false },
+                { id: 't3_bk2', name: 'Buku Kerja: Sains', price: 8.30, defaultChecked: true, allowQty: false }
+            ],
+            'Tahun 4': [
+                { id: 't4_2', name: 'Buku Rekod NILAM* (Jika perlu)', price: 3.50, defaultChecked: false, allowQty: false },
+                { id: 't4_3', name: 'Baju (T) Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't4_4', name: 'Seluar Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't4_5', name: 'Tag Nama Kain Berlogo (3 keping)* (Jika perlu)', price: 6.50, defaultChecked: false, allowQty: true },
+                { id: 't4_6', name: 'Tali Leher* (Jika perlu)', price: 15.00, defaultChecked: false, allowQty: true },
+                { id: 't4_7', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't4_bku', name: 'Buku Kerja Utama (BM, Get Smart Plus 4, Matematik, Sains & Sejarah)', price: 77.60, defaultChecked: true, allowQty: false },
+                { id: 't4_bk6', name: 'Buku Kerja: Pendidikan Islam (Murid Islam)', price: 9.95, defaultChecked: true, allowQty: false, islamOnly: true },
+                { id: 't4_bk7', name: 'Buku Kerja: Bahasa Arab (Murid Islam)', price: 10.90, defaultChecked: true, allowQty: false, islamOnly: true }
+            ],
+            'Tahun 5': [
+                { id: 't5_2', name: 'Buku Rekod NILAM* (Jika perlu)', price: 3.50, defaultChecked: false, allowQty: false },
+                { id: 't5_3', name: 'Baju (T) Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't5_4', name: 'Seluar Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't5_5', name: 'Tag Nama Kain Berlogo (3 keping)* (Jika perlu)', price: 6.50, defaultChecked: false, allowQty: true },
+                { id: 't5_6', name: 'Tali Leher* (Jika perlu)', price: 15.00, defaultChecked: false, allowQty: true },
+                { id: 't5_7', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't5_bku', name: 'Buku Kerja Utama (BM, English Plus 1, Matematik, Sains & Sejarah)', price: 89.70, defaultChecked: true, allowQty: false },
+                { id: 't5_bk6', name: 'Buku Kerja: Pendidikan Islam (Murid Islam)', price: 9.95, defaultChecked: true, allowQty: false, islamOnly: true },
+                { id: 't5_bk7', name: 'Buku Kerja: Bahasa Arab (Murid Islam)', price: 10.90, defaultChecked: true, allowQty: false, islamOnly: true }
+            ],
+            'Tahun 6': [
+                { id: 't6_2', name: 'Buku Rekod NILAM* (Jika perlu)', price: 3.50, defaultChecked: false, allowQty: false },
+                { id: 't6_3', name: 'Baju (T) Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't6_4', name: 'Seluar Pendidikan Jasmani* (Jika perlu)', price: 25.00, defaultChecked: false, allowQty: true },
+                { id: 't6_5', name: 'Tag Nama Kain Berlogo (3 keping)* (Jika perlu)', price: 6.50, defaultChecked: false, allowQty: true },
+                { id: 't6_6', name: 'Tali Leher* (Jika perlu)', price: 15.00, defaultChecked: false, allowQty: true },
+                { id: 't6_7', name: 'Sumbangan PIBG* (Satu keluarga sahaja)', price: 20.00, defaultChecked: true, allowQty: false },
+                { id: 't6_bku', name: 'Buku Kerja Utama (BM, Academy Stars, Matematik, Sains & Sejarah)', price: 97.55, defaultChecked: true, allowQty: false },
+                { id: 't6_bk6', name: 'Buku Kerja: Pendidikan Islam (Murid Islam)', price: 9.95, defaultChecked: true, allowQty: false, islamOnly: true },
+                { id: 't6_bk7', name: 'Buku Kerja: Bahasa Arab (Murid Islam)', price: 10.90, defaultChecked: true, allowQty: false, islamOnly: true }
+            ]
+        };
+
+        // Direktori Rasmi 24 Kelas: Guru Kelas, Guru Pendamping & Penyelaras Aliran 2027
+        const CLASS_TEACHERS = {
+            // TAHUN 1 (Penyelaras: U NOR HAFIZAH)
+            'Tahun 1_Intan':   { name: 'C SLIN ANAK BUNGKONG', assistant: 'U NOR HAFIZAH', coordinator: 'U NOR HAFIZAH' },
+            'Tahun 1_Mutiara': { name: 'C SITI HAWA BT BOHARI', assistant: 'C ZUL-HELMI BIN ILIAS', coordinator: 'U NOR HAFIZAH' },
+            'Tahun 1_Nilam':   { name: 'C NUR NILAM SARI', assistant: 'C ASMARI BIN PARDIE', coordinator: 'U NOR HAFIZAH' },
+            'Tahun 1_Zamrud':  { name: 'C MICHELLE', assistant: 'USTZ AFAF ALIAH', coordinator: 'U NOR HAFIZAH' },
+
+            // TAHUN 2 (Penyelaras: USTZ NUR NABIHAH)
+            'Tahun 2_Intan':   { name: 'C. ROSELIN BT ABDULLAH', assistant: 'USTZ ZUNAIDAH', coordinator: 'USTZ NUR NABIHAH' },
+            'Tahun 2_Mutiara': { name: 'C NORIZAN BINTI SAJILI', assistant: 'USTZ NUR NABIHAH', coordinator: 'USTZ NUR NABIHAH' },
+            'Tahun 2_Nilam':   { name: 'C WARDATUL FARHANA', assistant: 'C VEROLYN ANAK GABRIEL SIDIN', coordinator: 'USTZ NUR NABIHAH' },
+            'Tahun 2_Zamrud':  { name: 'C MONICA LURAN LAH', assistant: 'C CHAN BAO QIONG', coordinator: 'USTZ NUR NABIHAH' },
+
+            // TAHUN 3 (Penyelaras: C FARAHAIN ABDULLAH)
+            'Tahun 3_Intan':   { name: 'C ANGELINA MIMI RUNAI', assistant: 'C FARAHAIN ABDULLAH', coordinator: 'C FARAHAIN ABDULLAH' },
+            'Tahun 3_Mutiara': { name: 'C DAYANG HAJIJAH', assistant: 'C AMIRUL BIN HAS', coordinator: 'C FARAHAIN ABDULLAH' },
+            'Tahun 3_Nilam':   { name: 'C VANISA A/P MAGASVARAN', assistant: 'C KARTINAH', coordinator: 'C FARAHAIN ABDULLAH' },
+            'Tahun 3_Zamrud':  { name: 'USTZ NUR AZLIN', assistant: 'C JONG LI TING', coordinator: 'C FARAHAIN ABDULLAH' },
+
+            // TAHUN 4 (Penyelaras: C LIEW RIDA)
+            'Tahun 4_Intan':   { name: 'C NGU POH CHONG', assistant: 'C IRENE PUNG SUE YEE', coordinator: 'C LIEW RIDA' },
+            'Tahun 4_Mutiara': { name: 'C MOHAMAD NAJIB', assistant: 'C LIEW RIDA', coordinator: 'C LIEW RIDA' },
+            'Tahun 4_Nilam':   { name: 'C LALITHA DEVI SUNDARALINGA', assistant: 'C DAYANG AZURIAH', coordinator: 'C LIEW RIDA' },
+            'Tahun 4_Zamrud':  { name: 'C. PONIRAH BINTI SIPHON', assistant: 'C. RUJIAH @ LUYANTIE BT AGAH', coordinator: 'C LIEW RIDA' },
+
+            // TAHUN 5 (Penyelaras: C LELIN LISOI)
+            'Tahun 5_Intan':   { name: 'C JENNY LIAW', assistant: 'C DAYA NALONG', coordinator: 'C LELIN LISOI' },
+            'Tahun 5_Mutiara': { name: 'C TAN KAH PING', assistant: 'C LELIN LISOI', coordinator: 'C LELIN LISOI' },
+            'Tahun 5_Nilam':   { name: 'C HILTTY ANAK HENTICK RATOS', assistant: 'C VOON SIA YUEN', coordinator: 'C LELIN LISOI' },
+            'Tahun 5_Zamrud':  { name: 'C GIBSON RENTAP', assistant: 'C CHERRYL CHANDAT', coordinator: 'C LELIN LISOI', phone: '0135785182' },
+
+            // TAHUN 6 (Penyelaras: USTZ ARNI)
+            'Tahun 6_Intan':   { name: 'C VASUKI A/P PANDIAN', assistant: 'C KOK TZE YU', coordinator: 'USTZ ARNI' },
+            'Tahun 6_Mutiara': { name: 'C UNG SING JIIN', assistant: 'C HASLIAH BINTI PARLAN', coordinator: 'USTZ ARNI' },
+            'Tahun 6_Nilam':   { name: 'UST AHMAD ZAIDI', assistant: 'C RAFIDAH', coordinator: 'USTZ ARNI' },
+            'Tahun 6_Zamrud':  { name: 'C ROSITA', assistant: 'USTZ ARNI', coordinator: 'USTZ ARNI' },
+
+            'DEFAULT': { name: 'Guru Kelas Bertugas (SK Satria Jaya)', assistant: '-', coordinator: '-' }
+        };
+
+        // URL Google Apps Script Web App (Letakkan URL anda di sini supaya kekal untuk semua pengguna)
+        const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwLYRA6mY63fY9f4K-B1DiUPIkIWFWfT4jdQrIElXYG9vVovfK9EAnU7Nic_tviwZFX/exec';
+        const TEACHER_DASHBOARD_PASSWORD = 'gk2027';
+
+        // State Aplikasi
+        let registrations = [];
+        try {
+            registrations = JSON.parse(localStorage.getItem('sksj_reg_2027')) || [];
+        } catch (e) { registrations = []; }
+        
+        let googleSheetUrl = DEFAULT_SHEET_URL;
+        try {
+            googleSheetUrl = localStorage.getItem('sksj_sheet_url_2027') || DEFAULT_SHEET_URL;
+        } catch (e) {}
+        
+        let currentDocData = null;
+        let activeDocMode = 'SUMMARY'; // 'SUMMARY' (Ibu bapa hantar ke guru) atau 'RECEIPT' (Guru hantar ke ibu bapa)
+        let openedFromDashboard = false;
+        let isTeacherAuthenticated = false;
+        let pendingProtectedTab = null;
+        let pendingDeleteReceiptNo = null;
+        let deletedReceiptNos = [];
+
+        try {
+            isTeacherAuthenticated = sessionStorage.getItem('sksj_teacher_auth') === 'true';
+            deletedReceiptNos = JSON.parse(localStorage.getItem('sksj_deleted_2027')) || [];
+        } catch (e) {}
+
+        // ==========================================
+        // 2. INISIALISASI HALAMAN
+        // ==========================================
+        window.onload = async function() {
+            document.getElementById('googleSheetUrlInput').value = googleSheetUrl;
+            document.getElementById('selectedYearLabel').textContent = 'Tahun 5 Zamrud';
+            updateSheetStatusBadge();
+            updateTeacherInfo();
+            renderFeeTable();
+            calculateTotal();
+            adjustA4Scale();
+            window.addEventListener('resize', adjustA4Scale);
+
+            // Tapis rekod contoh lama atau rekod yang telah dipadam secara tempatan
+            registrations = registrations.filter(r => r && r.studentName && !deletedReceiptNos.includes(r.receiptNo));
+            saveToLocalSafe('sksj_reg_2027', JSON.stringify(registrations));
+
+            if (googleSheetUrl) {
+                await syncFromGoogleSheets(true);
+            }
+            renderDashboard();
+        };
+
+        // Menskalakan pratonton kertas A4 secara automatik agar muat di skrin HP & Tablet
+        function adjustA4Scale() {
+            const wrapper = document.getElementById('a4PreviewWrapper');
+            const scaleBox = document.getElementById('a4ScaleBox');
+            const paper = document.getElementById('receiptA4Content');
+            if (!wrapper || !scaleBox || !paper || document.getElementById('view-receipt').classList.contains('hidden')) return;
+
+            paper.style.transform = 'none';
+            scaleBox.style.width = '';
+            scaleBox.style.height = '';
+
+            const availableWidth = wrapper.clientWidth - 24;
+            const paperWidth = paper.offsetWidth;
+            const paperHeight = paper.offsetHeight;
+
+            if (availableWidth > 0 && paperWidth > availableWidth) {
+                const scale = availableWidth / paperWidth;
+                paper.style.transform = `scale(${scale})`;
+                scaleBox.style.width = `${paperWidth * scale}px`;
+                scaleBox.style.height = `${paperHeight * scale}px`;
+            }
+        }
+
+        function openTeacherAuthModal() {
+            const modal = document.getElementById('teacherAuthModal');
+            const input = document.getElementById('teacherPasswordInput');
+            const err = document.getElementById('teacherAuthError');
+            input.value = '';
+            err.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeTeacherAuthModal() {
+            document.getElementById('teacherAuthModal').classList.add('hidden');
+            pendingProtectedTab = null;
+        }
+
+        function verifyTeacherPassword(e) {
+            e.preventDefault();
+            const inputVal = document.getElementById('teacherPasswordInput').value.trim();
+            if (inputVal === TEACHER_DASHBOARD_PASSWORD) {
+                isTeacherAuthenticated = true;
+                try { sessionStorage.setItem('sksj_teacher_auth', 'true'); } catch (err) {}
+                const targetTab = pendingProtectedTab || 'dashboard';
+                closeTeacherAuthModal();
+                showToast('Akses guru disahkan!', 'success');
+                switchTab(targetTab);
+            } else {
+                document.getElementById('teacherAuthError').classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // 3. NAVIGASI TAB & UTILITI TOAST / STORAGE
+        // ==========================================
+        function switchTab(tabName) {
+            if ((tabName === 'dashboard' || tabName === 'settings') && !isTeacherAuthenticated) {
+                pendingProtectedTab = tabName;
+                openTeacherAuthModal();
+                return;
+            }
+
+            const views = ['form', 'receipt', 'dashboard', 'settings'];
+            views.forEach(v => {
+                const sectionEl = document.getElementById(`view-${v}`);
+                if (sectionEl) sectionEl.classList.add('hidden');
+
+                const tabBtn = document.getElementById(`tab-${v}`);
+                if (tabBtn) {
+                    tabBtn.className = 'flex-1 sm:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-blue-200 hover:text-white transition-all flex items-center justify-center gap-2 min-h-[42px]';
+                }
+            });
+
+            const activeView = document.getElementById(`view-${tabName}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            const activeTabBtn = document.getElementById(`tab-${tabName}`);
+            if (activeTabBtn) {
+                activeTabBtn.className = 'flex-1 sm:flex-none px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-950 shadow-sm flex items-center justify-center gap-2 min-h-[42px]';
+            }
+
+            if (tabName === 'dashboard') {
+                renderDashboard();
+            } else if (tabName === 'receipt') {
+                requestAnimationFrame(adjustA4Scale);
+            }
+        }
+
+        function saveToLocalSafe(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {
+                console.warn('LocalStorage tidak tersedia:', e);
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                info: 'bg-blue-900 text-white border-blue-950'
+            };
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info} text-base shrink-0"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function lockDashboard() {
+            isTeacherAuthenticated = false;
+            try { sessionStorage.removeItem('sksj_teacher_auth'); } catch (err) {}
+            showToast('Dashboard Guru telah dikunci.', 'info');
+            switchTab('form');
+        }
+
+        function backFromDocumentView() {
+            if (openedFromDashboard) {
+                switchTab('dashboard');
+            } else {
+                resetAndNewForm();
+            }
+        }
+
+        // ==========================================
+        // 4. LOGIK BORANG & SENARAI ITEM DINAMIK
+        // ==========================================
+        function getActiveItemsForForm() {
+            const year = document.getElementById('studentYear').value || 'Tahun 5';
+            const religion = document.getElementById('studentReligion').value || 'Islam';
+            const rawItems = FEE_DATA_BY_YEAR[year] || [];
+            return rawItems.filter(item => !(item.islamOnly && religion !== 'Islam'));
+        }
+
+        function onYearOrReligionChange() {
+            const year = document.getElementById('studentYear').value;
+            const cls = document.getElementById('studentClass').value;
+            document.getElementById('selectedYearLabel').textContent = `${year} ${cls}`;
+            updateTeacherInfo();
+            renderFeeTable();
+            calculateTotal();
+        }
+
+        function onStudentNameChange() {
+            const selectedName = document.getElementById('studentName').value;
+            if (!selectedName) return;
+
+            const religionSelect = document.getElementById('studentReligion');
+            const isMuslimName = /\b(BIN|BINTI)\b/i.test(selectedName);
+            religionSelect.value = isMuslimName ? 'Islam' : 'Bukan Islam';
+            onYearOrReligionChange();
+        }
+
+        function updateTeacherInfo() {
+            const year = document.getElementById('studentYear').value || 'Tahun 5';
+            const cls = document.getElementById('studentClass').value || 'Zamrud';
+            const banner = document.getElementById('teacherBanner');
+            const key = `${year}_${cls}`;
+            const teacher = CLASS_TEACHERS[key] || CLASS_TEACHERS['DEFAULT'];
+            document.getElementById('assignedClassTitle').textContent = `Kelas ${year} ${cls} (Sesi 2027)`;
+            const phoneDisplay = teacher.phone ? ` (${teacher.phone})` : '';
+            document.getElementById('assignedTeacherName').textContent = `Guru Kelas: ${teacher.name}${phoneDisplay}`;
+            document.getElementById('assignedAssistantName').textContent = `Guru Pendamping: ${teacher.assistant}`;
+            document.getElementById('assignedCoordinator').textContent = `Penyelaras: ${teacher.coordinator}`;
+            banner.classList.remove('hidden');
+        }
+
+        function renderFeeTable() {
+            const tbody = document.getElementById('feeItemsBody');
+            tbody.innerHTML = '';
+            const items = getActiveItemsForForm();
+
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-blue-50/50 transition';
+                tr.innerHTML = `
+                    <td class="p-3 text-center">
+                        <input type="checkbox" id="chk_${item.id}" 
+                            onchange="calculateTotal()"
+                            class="w-5 h-5 rounded text-blue-700 focus:ring-blue-500 cursor-pointer">
+                    </td>
+                    <td class="p-3 font-medium text-slate-800">
+                        <label for="chk_${item.id}" class="cursor-pointer block">${item.name}</label>
+                    </td>
+                    <td class="p-3 text-right font-mono text-slate-700">${item.price.toFixed(2)}</td>
+                    <td class="p-3 text-center">
+                        ${item.allowQty ? `
+                            <input type="number" id="qty_${item.id}" value="1" min="1" max="10" onchange="calculateTotal()"
+                                class="w-16 text-center px-2 py-1 rounded-lg border border-slate-300 text-sm">
+                        ` : `<span class="text-slate-400 text-xs">1</span><input type="hidden" id="qty_${item.id}" value="1">`}
+                    </td>
+                    <td class="p-3 text-right font-bold font-mono text-slate-900" id="sub_${item.id}">
+                        0.00
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleAllItems(checkedState) {
+            const items = getActiveItemsForForm();
+            items.forEach(item => {
+                const chk = document.getElementById(`chk_${item.id}`);
+                if (chk) chk.checked = checkedState;
+            });
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let grandTotal = 0;
+            let count = 0;
+            const items = getActiveItemsForForm();
+
+            items.forEach(item => {
+                const chk = document.getElementById(`chk_${item.id}`);
+                if (!chk) return;
+                const isChecked = chk.checked;
+                const qtyInput = document.getElementById(`qty_${item.id}`);
+                let qty = parseInt(qtyInput.value) || 1;
+                if (qty < 1) { qty = 1; qtyInput.value = 1; }
+
+                const sub = isChecked ? (item.price * qty) : 0;
+                document.getElementById(`sub_${item.id}`).textContent = sub.toFixed(2);
+
+                if (isChecked) {
+                    grandTotal += sub;
+                    count++;
+                }
+            });
+
+            document.getElementById('grandTotalDisplay').textContent = grandTotal.toFixed(2);
+            document.getElementById('selectedCountText').textContent = `${count} daripada ${items.length} item dipilih`;
+        }
+
+        // ==========================================
+        // 5. HANTAR PRA-PENDAFTARAN IBU BAPA
+        // ==========================================
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const items = getActiveItemsForForm();
+            const selectedItems = [];
+            let totalAmount = 0;
+
+            items.forEach(item => {
+                const chk = document.getElementById(`chk_${item.id}`);
+                if (chk && chk.checked) {
+                    const qty = parseInt(document.getElementById(`qty_${item.id}`).value) || 1;
+                    const subtotal = item.price * qty;
+                    totalAmount += subtotal;
+                    selectedItems.push({
+                        name: item.name,
+                        price: item.price,
+                        qty: qty,
+                        subtotal: subtotal
+                    });
+                }
+            });
+
+            if (selectedItems.length === 0) {
+                showToast('Sila pilih sekurang-kurangnya satu item bayaran.', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Menjana Rumusan...</span>`;
+
+            const year = document.getElementById('studentYear').value;
+            const cls = document.getElementById('studentClass').value;
+            const teacher = CLASS_TEACHERS[`${year}_${cls}`] || CLASS_TEACHERS['DEFAULT'];
+            const today = new Date();
+            const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+            
+            // Kira nombor resit seterusnya (bermula 001 jika senarai kosong)
+            let maxNum = 0;
+            registrations.forEach(r => {
+                const match = String(r.receiptNo || '').match(/(\d+)$/);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (num > maxNum) maxNum = num;
+                }
+            });
+            const receiptNo = `SKSJ-2027-${String(maxNum + 1).padStart(3, '0')}`;
+
+            // Jika nombor resit ini pernah ada dalam senarai padam lama, keluarkannya supaya tidak disekat
+            deletedReceiptNos = deletedReceiptNos.filter(id => id !== receiptNo);
+            saveToLocalSafe('sksj_deleted_2027', JSON.stringify(deletedReceiptNos));
+
+            const record = {
+                receiptNo: receiptNo,
+                date: dateStr,
+                studentName: document.getElementById('studentName').value.trim().toUpperCase(),
+                studentYear: year,
+                studentClass: cls,
+                studentReligion: document.getElementById('studentReligion').value,
+                parentPhone: document.getElementById('parentPhone').value.trim(),
+                items: selectedItems,
+                itemsSummary: selectedItems.map(i => `${i.name} (${i.qty}x)`).join(', '),
+                totalAmount: totalAmount,
+                paymentStatus: 'BELUM BAYAR',
+                paidDate: '',
+                parentNotes: document.getElementById('parentNotes').value.trim(),
+                teacherName: teacher.name,
+                teacherPhone: teacher.phone || '',
+                assistantTeacher: teacher.assistant
+            };
+
+            registrations.unshift(record);
+            saveToLocalSafe('sksj_reg_2027', JSON.stringify(registrations));
+
+            if (googleSheetUrl) {
+                try {
+                    await fetch(googleSheetUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(record)
+                    });
+                    showToast('Rumusan disimpan ke Google Sheets!', 'success');
+                } catch (err) {
+                    showToast('Rumusan dijana (Mod luar talian).', 'info');
+                }
+            } else {
+                showToast('Borang Rumusan A4 berjaya dijana!', 'success');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+
+            openedFromDashboard = false;
+            renderDocumentA4(record, 'SUMMARY');
+            switchTab('receipt');
+        }
+
+        // ==========================================
+        // 6. PAPARAN DOKUMEN A4 (RUMUSAN vs RESIT RASMI)
+        // ==========================================
+        function renderDocumentA4(data, mode = 'SUMMARY') {
+            currentDocData = data;
+            activeDocMode = mode;
+            const isReceipt = (mode === 'RECEIPT' || data.paymentStatus === 'LUNAS');
+
+            // Kemaskini Bar Kawalan Atas
+            const statusIcon = document.getElementById('docStatusIcon');
+            const bannerTitle = document.getElementById('docBannerTitle');
+            const bannerSub = document.getElementById('docBannerSubtitle');
+            const waBtnLabel = document.getElementById('waDirectBtnLabel');
+            const backBtn = document.getElementById('btnBackFromDoc');
+
+            if (isReceipt) {
+                statusIcon.className = "w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0";
+                statusIcon.innerHTML = `<i class="fas fa-check-double"></i>`;
+                bannerTitle.textContent = `Resit Rasmi PDF Sedia (${data.studentName})`;
+                bannerSub.textContent = `Bayaran tunai RM ${data.totalAmount.toFixed(2)} telah disahkan. Hantar fail PDF atau terus ke WhatsApp Ibu Bapa (${data.parentPhone}).`;
+                waBtnLabel.textContent = "Hantar Fail PDF Resit (Auto-Salin No.)";
+            } else {
+                statusIcon.className = "w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0";
+                statusIcon.innerHTML = `<i class="fas fa-file-invoice"></i>`;
+                bannerTitle.textContent = "Borang Rumusan PDF (A4) Sedia!";
+                bannerSub.textContent = "Hantar dokumen PDF A4 ini kepada Guru Kelas sebelum hadir membuat bayaran tunai.";
+                waBtnLabel.textContent = "Hantar Fail PDF Rumusan ke WhatsApp";
+            }
+
+            backBtn.textContent = openedFromDashboard ? "Kembali ke Dashboard Guru" : "Daftar Murid Lain";
+
+            // Kemaskini Kandungan Kertas A4
+            document.getElementById('recNo').textContent = data.receiptNo;
+            document.getElementById('recDate').textContent = data.date;
+            document.getElementById('recName').textContent = data.studentName;
+            document.getElementById('recClass').textContent = `${data.studentYear} ${data.studentClass}`;
+            document.getElementById('recPhone').textContent = data.parentPhone;
+            const assistantText = data.assistantTeacher && data.assistantTeacher !== '-' ? ` | Guru Pendamping: ${data.assistantTeacher}` : '';
+            document.getElementById('recTeacher').textContent = `${data.teacherName}${assistantText}`;
+            document.getElementById('recTotal').textContent = data.totalAmount.toFixed(2);
+
+            const notesBox = document.getElementById('recNotesBox');
+            if (data.parentNotes) {
+                notesBox.classList.remove('hidden');
+                document.getElementById('recNotes').textContent = data.parentNotes;
+            } else {
+                notesBox.classList.add('hidden');
+            }
+
+            const docBadge = document.getElementById('docBadgeType');
+            const docHeading = document.getElementById('docMainHeading');
+            const docSub = document.getElementById('docSubHeading');
+            const statusText = document.getElementById('recStatusText');
+            const totalLabel = document.getElementById('recTotalLabel');
+            const stampBadge = document.getElementById('recStampBadge');
+            const footerSign = document.getElementById('recFooterSign');
+            const paidDateDisplay = document.getElementById('recPaidDateDisplay');
+
+            if (isReceipt) {
+                docBadge.className = "inline-block bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1 uppercase tracking-wider mb-1 rounded-xs";
+                docBadge.textContent = "Resit Rasmi";
+                docHeading.textContent = "Resit Rasmi Bayaran Sumbangan PIBG & Keperluan Persekolahan Tahun 2027";
+                docSub.textContent = "(Akuan penerimaan bayaran tunai oleh Guru Kelas SK Satria Jaya, Kuching)";
+                statusText.className = "text-xs text-emerald-700 font-extrabold uppercase";
+                statusText.textContent = "TUNAI - TELAH DIBAYAR (LUNAS)";
+                totalLabel.textContent = "Jumlah Keseluruhan Tunai Diterima (RM)";
+                stampBadge.className = "inline-block border-2 border-emerald-600 text-emerald-700 font-extrabold px-3 py-1 rounded uppercase tracking-widest text-xs transform -rotate-2";
+                stampBadge.textContent = "TELAH DIBAYAR (TUNAI)";
+                footerSign.textContent = `${data.teacherName} (Guru Kelas)`;
+                paidDateDisplay.textContent = data.paidDate ? `Tarikh Terima Tunai: ${data.paidDate}` : '';
+            } else {
+                docBadge.className = "inline-block bg-amber-500 text-slate-950 text-[11px] font-extrabold px-3 py-1 uppercase tracking-wider mb-1 rounded-xs";
+                docBadge.textContent = "Borang Rumusan";
+                docHeading.textContent = "Senarai Pilihan Sumbangan Khas PIBG & Keperluan Persekolahan Tahun 2027";
+                docSub.textContent = "(Sila kemukakan borang ini kepada Guru Kelas semasa membuat bayaran tunai pada 31 Disember 2026)";
+                statusText.className = "text-xs text-amber-700 font-extrabold uppercase";
+                statusText.textContent = "TUNAI - BELUM DIBAYAR";
+                totalLabel.textContent = "Jumlah Keseluruhan Perlu Dibayar Tunai (RM)";
+                stampBadge.className = "inline-block border-2 border-amber-600 text-amber-700 font-extrabold px-3 py-1 rounded uppercase tracking-widest text-xs";
+                stampBadge.textContent = "MENUNGGU BAYARAN TUNAI";
+                footerSign.textContent = "Sistem Pra-Pendaftaran PIBG SKSJ";
+                paidDateDisplay.textContent = "";
+            }
+
+            // Kemaskini Pautan WhatsApp Terus & Label Butang
+            const waLinkEl = document.getElementById('waDirectLink');
+            const waPhoneBtnLabel = document.getElementById('waDirectPhoneBtnLabel');
+            if (waLinkEl) {
+                const targetPhoneRaw = isReceipt ? data.parentPhone : (data.teacherPhone || (CLASS_TEACHERS[`${data.studentYear}_${data.studentClass}`]?.phone || ''));
+                if (targetPhoneRaw) {
+                    waLinkEl.href = buildWhatsAppUrl(data, isReceipt);
+                    waLinkEl.classList.remove('hidden');
+                    waPhoneBtnLabel.textContent = isReceipt ? `WhatsApp Terus (${targetPhoneRaw})` : `WhatsApp Terus Guru (${targetPhoneRaw})`;
+                } else {
+                    waLinkEl.classList.add('hidden');
+                }
+            }
+
+            // Jadual Item
+            const tbody = document.getElementById('recItemsTable');
+            tbody.innerHTML = '';
+            data.items.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="border border-slate-400 p-2 text-center">${index + 1}</td>
+                    <td class="border border-slate-400 p-2">${item.name}</td>
+                    <td class="border border-slate-400 p-2 text-right font-mono">${item.price.toFixed(2)}</td>
+                    <td class="border border-slate-400 p-2 text-center">${item.qty}</td>
+                    <td class="border border-slate-400 p-2 text-right font-mono font-semibold">${item.subtotal.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function resetAndNewForm() {
+            document.getElementById('registrationForm').reset();
+            document.getElementById('studentYear').value = 'Tahun 5';
+            document.getElementById('studentClass').value = 'Zamrud';
+            document.getElementById('selectedYearLabel').textContent = 'Tahun 5 Zamrud';
+            updateTeacherInfo();
+            renderFeeTable();
+            calculateTotal();
+            switchTab('form');
+        }
+
+        // ==========================================
+        // 7. PENJANAAN PDF A4 & KONGSI FAIL PDF KE WHATSAPP
+        // ==========================================
+        function getPdfOptionsAndFilename() {
+            const isReceipt = (activeDocMode === 'RECEIPT' || currentDocData.paymentStatus === 'LUNAS');
+            const prefix = isReceipt ? 'Resit_Rasmi_PIBG_2027' : 'Rumusan_Bayaran_2027';
+            const filename = `${prefix}_${currentDocData.studentName.replace(/\s+/g, '_')}.pdf`;
+            const opt = {
+                margin: 0,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            return { opt, filename, isReceipt };
+        }
+
+        function downloadPDF() {
+            if (!currentDocData) return;
+            const { opt } = getPdfOptionsAndFilename();
+            showToast('Menjana dan memuat turun dokumen PDF A4...', 'info');
+            const element = document.getElementById('receiptA4Content');
+            const prevTransform = element.style.transform;
+            element.style.transform = 'none';
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.transform = prevTransform;
+                adjustA4Scale();
+                showToast('Fail PDF A4 berjaya dimuat turun!', 'success');
+            }).catch(() => {
+                element.style.transform = prevTransform;
+                adjustA4Scale();
+            });
+        }
+
+        async function sharePDFToWhatsApp() {
+            if (!currentDocData) return;
+            const btn = document.getElementById('btnSharePdfWa');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin text-lg"></i> <span>Menjana Fail PDF...</span>`;
+
+            const element = document.getElementById('receiptA4Content');
+            const prevTransform = element.style.transform;
+
+            try {
+                const { opt, filename, isReceipt } = getPdfOptionsAndFilename();
+
+                // Auto-salin nombor telefon ibu bapa ke clipboard supaya guru hanya perlu tekan Paste di carian WhatsApp
+                if (isReceipt && currentDocData.parentPhone) {
+                    try {
+                        const tempInput = document.createElement('input');
+                        tempInput.value = currentDocData.parentPhone.replace(/\D/g, '');
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+                        showToast(`No. Tel Ibu Bapa (${currentDocData.parentPhone}) disalin! Tampal (Paste) di carian WhatsApp.`, 'info');
+                    } catch (copyErr) {}
+                }
+
+                // Set semula skala A4 sementara semasa menjana PDF berkualiti penuh
+                element.style.transform = 'none';
+
+                // Jana PDF sebagai Blob di dalam memori
+                const pdfBlob = await html2pdf().set(opt).from(element).outputPdf('blob');
+                element.style.transform = prevTransform;
+                adjustA4Scale();
+                const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+
+                const shortCaption = isReceipt
+                    ? `Resit Rasmi Bayaran Tunai PIBG 2027 - ${currentDocData.studentName} (${currentDocData.studentYear} ${currentDocData.studentClass}). Jumlah: RM ${currentDocData.totalAmount.toFixed(2)}.`
+                    : `Borang Rumusan Bayaran Tunai 2027 - ${currentDocData.studentName} (${currentDocData.studentYear} ${currentDocData.studentClass}). Anggaran Jumlah: RM ${currentDocData.totalAmount.toFixed(2)}.`;
+
+                const fallbackTeacherPhone = CLASS_TEACHERS[`${currentDocData.studentYear}_${currentDocData.studentClass}`]?.phone || '';
+                const recipientPhoneRaw = isReceipt ? currentDocData.parentPhone : (currentDocData.teacherPhone || fallbackTeacherPhone);
+
+                // Auto-salin nombor telefon penerima supaya mudah ditampal (Paste) di carian WhatsApp telefon
+                if (recipientPhoneRaw) {
+                    try {
+                        const tmpInput = document.createElement('input');
+                        tmpInput.value = recipientPhoneRaw;
+                        document.body.appendChild(tmpInput);
+                        tmpInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tmpInput);
+                        showToast(`No. telefon (${recipientPhoneRaw}) disalin! Tampal (Paste) di carian WhatsApp.`, 'info');
+                    } catch (copyErr) {}
+                }
+
+                // Semak jika pelayar/telefon menyokong perkongsian fail terus (Android/iOS/Safari/Chrome moden)
+                if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                    await navigator.share({
+                        files: [pdfFile],
+                        title: filename,
+                        text: shortCaption
+                    });
+                    showToast('Fail PDF berjaya dikongsi!', 'success');
+                } else {
+                    // Sandaran untuk Komputer/Desktop: Muat turun PDF secara automatik & buka WhatsApp penerima
+                    const url = URL.createObjectURL(pdfBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    showToast('Fail PDF telah dimuat turun! Membuka WhatsApp — sila lampirkan fail PDF tersebut.', 'info');
+
+                    const targetPhone = formatPhoneMY(recipientPhoneRaw);
+                    const waUrl = targetPhone
+                        ? `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodeURIComponent(shortCaption + '\n(Sila rujuk dokumen PDF rasmi yang dilampirkan)')}`
+                        : `https://api.whatsapp.com/send?text=${encodeURIComponent(shortCaption + '\n(Sila pilih nama Guru Kelas di WhatsApp dan lampirkan dokumen PDF rasmi yang baru dimuat turun)')}`;
+                    setTimeout(() => {
+                        window.open(waUrl, '_blank', 'noopener,noreferrer');
+                    }, 800);
+                }
+            } catch (err) {
+                element.style.transform = prevTransform;
+                adjustA4Scale();
+                if (err.name !== 'AbortError') {
+                    console.error('Ralat kongsi PDF:', err);
+                    showToast('Sila tekan "Muat Turun PDF (A4)" dan lampirkan di WhatsApp.', 'error');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        function formatPhoneMY(phone) {
+            if (!phone) return '';
+            let clean = String(phone).replace(/\D/g, '');
+            if (clean.startsWith('0')) clean = '6' + clean;
+            if (!clean.startsWith('60')) clean = '60' + clean;
+            return clean;
+        }
+
+        function buildWhatsAppMessage(d, isReceipt) {
+            const itemLines = d.items.map((item, idx) => `${idx + 1}. ${item.name} (${item.qty}x) - RM${item.subtotal.toFixed(2)}`).join('\n');
+
+            if (isReceipt) {
+                // Mesej daripada GURU KELAS kepada IBU BAPA
+                return `*RESIT RASMI BAYARAN TUNAI PIBG & KEPERLUAN 2027*\n` +
+                    `*SK SATRIA JAYA, KUCHING*\n` +
+                    `----------------------------------\n` +
+                    `Salam sejahtera Tuan/Puan,\n\n` +
+                    `Bayaran tunai bagi anak jagaan tuan/puan telah *DITERIMA & DISAHKAN*:\n` +
+                    `*No. Resit:* ${d.receiptNo}\n` +
+                    `*Nama Murid:* ${d.studentName}\n` +
+                    `*Tahun/Kelas:* ${d.studentYear} ${d.studentClass}\n` +
+                    `*Tarikh Terima:* ${d.paidDate || d.date}\n\n` +
+                    `*PERINCIAN BAYARAN:*\n${itemLines}\n\n` +
+                    `*JUMLAH TUNAI DITERIMA:* RM ${d.totalAmount.toFixed(2)}\n` +
+                    `*Status:* TELAH DIBAYAR (LUNAS)\n\n` +
+                    `Terima kasih atas kerjasama tuan/puan.\n` +
+                    `_${d.teacherName}_`;
+            } else {
+                // Mesej daripada IBU BAPA kepada GURU KELAS
+                return `*RUMUSAN PILIHAN BAYARAN TUNAI SESI 2027*\n` +
+                    `*SK SATRIA JAYA, KUCHING*\n` +
+                    `----------------------------------\n` +
+                    `Salam sejahtera *${d.teacherName}*,\n\n` +
+                    `Berikut adalah senarai keperluan sekolah yang dipilih untuk anak jagaan saya (bayaran tunai semasa pendaftaran):\n` +
+                    `*No. Rujukan:* ${d.receiptNo}\n` +
+                    `*Nama Murid:* ${d.studentName}\n` +
+                    `*Tahun/Kelas (2027):* ${d.studentYear} ${d.studentClass}\n` +
+                    `*No. Tel Penjaga:* ${d.parentPhone}\n` +
+                    (d.parentNotes ? `*Catatan:* ${d.parentNotes}\n` : '') +
+                    `\n*SENARAI ITEM DIPILIH:*\n${itemLines}\n\n` +
+                    `*JUMLAH BAYARAN TUNAI:* RM ${d.totalAmount.toFixed(2)}\n\n` +
+                    `_(Saya lampirkan Borang Rumusan PDF A4 bersama mesej ini. Terima kasih)_`;
+            }
+        }
+
+        function buildWhatsAppUrl(d, isReceipt) {
+            const fallbackTeacherPhone = CLASS_TEACHERS[`${d.studentYear}_${d.studentClass}`]?.phone || '';
+            const targetPhone = isReceipt ? formatPhoneMY(d.parentPhone) : formatPhoneMY(d.teacherPhone || fallbackTeacherPhone);
+            const encodedText = encodeURIComponent(buildWhatsAppMessage(d, isReceipt));
+            return targetPhone
+                ? `https://api.whatsapp.com/send?phone=${targetPhone}&text=${encodedText}`
+                : `https://api.whatsapp.com/send?text=${encodedText}`;
+        }
+
+        function copyWhatsAppTextFallback() {
+            if (!currentDocData) return;
+            const isReceipt = (activeDocMode === 'RECEIPT' || currentDocData.paymentStatus === 'LUNAS');
+            const msg = buildWhatsAppMessage(currentDocData, isReceipt);
+            const textarea = document.createElement('textarea');
+            textarea.value = msg;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Teks ringkasan telah disalin!', 'success');
+        }
+
+        // ==========================================
+        // 8. DASHBOARD GURU KELAS & SAHKAN TUNAI
+        // ==========================================
+        function renderDashboard() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const yearFilter = document.getElementById('filterYear').value;
+            const classFilter = document.getElementById('filterClass').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+
+            let paidSum = 0, paidCount = 0;
+            let pendingSum = 0, pendingCount = 0;
+
+            registrations.forEach(r => {
+                if (!r || typeof r !== 'object') return;
+                if (r.paymentStatus === 'LUNAS') {
+                    paidSum += Number(r.totalAmount || 0);
+                    paidCount++;
+                } else {
+                    pendingSum += Number(r.totalAmount || 0);
+                    pendingCount++;
+                }
+            });
+
+            document.getElementById('statTotalStudents').textContent = registrations.filter(r => r && r.studentName).length;
+            document.getElementById('statPaidCollection').textContent = `RM ${paidSum.toFixed(2)}`;
+            document.getElementById('statPaidCount').textContent = `${paidCount} murid selesai bayar`;
+            document.getElementById('statPendingCollection').textContent = `RM ${pendingSum.toFixed(2)}`;
+            document.getElementById('statPendingCount').textContent = `${pendingCount} murid menunggu bayaran`;
+
+            const filtered = registrations.filter(r => {
+                if (!r || typeof r !== 'object' || !r.studentName) return false;
+                const sName = String(r.studentName || '').toLowerCase();
+                const rNo = String(r.receiptNo || '').toLowerCase();
+                const tName = String(r.teacherName || '').toLowerCase();
+                const matchSearch = sName.includes(search) || 
+                                    rNo.includes(search) ||
+                                    tName.includes(search);
+                const matchYear = yearFilter === 'ALL' || r.studentYear === yearFilter;
+                const matchClass = classFilter === 'ALL' || r.studentClass === classFilter;
+                const matchStatus = statusFilter === 'ALL' || r.paymentStatus === statusFilter;
+                return matchSearch && matchYear && matchClass && matchStatus;
+            });
+
+            const tbody = document.getElementById('dashboardTableBody');
+            const mobileContainer = document.getElementById('dashboardMobileCards');
+            tbody.innerHTML = '';
+            if (mobileContainer) mobileContainer.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tiada rekod murid ditemui.</td></tr>`;
+                if (mobileContainer) {
+                    mobileContainer.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">Tiada rekod murid ditemui.</div>`;
+                }
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            const mobileFragment = document.createDocumentFragment();
+
+            filtered.forEach(r => {
+                const isPaid = r.paymentStatus === 'LUNAS';
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="p-4 whitespace-nowrap">
+                        <div class="font-bold text-blue-950 text-xs">${r.receiptNo}</div>
+                        <div class="text-[11px] text-slate-400">${r.date}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-bold text-slate-900 text-xs sm:text-sm">${r.studentName}</div>
+                        <div class="text-xs text-slate-500">${r.studentYear} ${r.studentClass} &bull; Tel: ${r.parentPhone}</div>
+                        <div class="text-[11px] text-blue-800 mt-0.5">Guru: ${r.teacherName || '-'}</div>
+                    </td>
+                    <td class="p-4 max-w-xs">
+                        <div class="text-xs text-slate-600 line-clamp-2" title="${r.itemsSummary}">${r.itemsSummary}</div>
+                        ${r.parentNotes ? `<div class="text-[11px] text-amber-700 italic mt-0.5">Nota: ${r.parentNotes}</div>` : ''}
+                    </td>
+                    <td class="p-4 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
+                        ${Number(r.totalAmount).toFixed(2)}
+                    </td>
+                    <td class="p-4 text-center whitespace-nowrap">
+                        ${isPaid 
+                            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fas fa-check-circle"></i> LUNAS</span>`
+                            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i class="fas fa-clock"></i> BELUM BAYAR</span>`
+                        }
+                    </td>
+                    <td class="p-4 text-center whitespace-nowrap">
+                        <div class="flex items-center justify-center gap-2">
+                            ${!isPaid ? `
+                                <button onclick="markAsPaidAndIssueReceipt('${r.receiptNo}')" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-xs transition flex items-center gap-1.5"
+                                    title="Sahkan terima wang tunai dan jana resit">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                    <span>Terima Tunai & Resit</span>
+                                </button>
+                            ` : `
+                                <button onclick="viewDocumentFromDashboard('${r.receiptNo}', 'RECEIPT')" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                                    title="Buka Resit Rasmi A4 & Hantar PDF ke WhatsApp Ibu Bapa">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Resit PDF & WhatsApp</span>
+                                </button>
+                            `}
+                            <button onclick="openDeleteModal('${r.receiptNo}')" 
+                                class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center justify-center"
+                                title="Padam rekod ini">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                fragment.appendChild(tr);
+
+                // Kad Mesra HP & Tablet
+                const card = document.createElement('div');
+                card.className = 'p-4 space-y-3 bg-white hover:bg-slate-50/70 transition';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-bold text-blue-950 text-xs">${r.receiptNo}</span>
+                                <span class="text-[11px] text-slate-400">&bull; ${r.date}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mt-0.5">${r.studentName}</h4>
+                            <p class="text-xs text-slate-500">${r.studentYear} ${r.studentClass} &bull; Tel: <strong class="text-slate-700">${r.parentPhone}</strong></p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            ${isPaid 
+                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fas fa-check-circle"></i> LUNAS</span>`
+                                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800"><i class="fas fa-clock"></i> BELUM BAYAR</span>`
+                            }
+                            <div class="font-mono font-extrabold text-base text-slate-900 mt-1">RM ${Number(r.totalAmount).toFixed(2)}</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-xs text-slate-600">
+                        <p class="line-clamp-2">${r.itemsSummary}</p>
+                        ${r.parentNotes ? `<p class="text-[11px] text-amber-700 italic mt-1">Nota: ${r.parentNotes}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        ${!isPaid ? `
+                            <button onclick="markAsPaidAndIssueReceipt('${r.receiptNo}')" 
+                                class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-xs transition flex items-center justify-center gap-1.5 min-h-[42px]">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                <span>Terima Tunai & Resit</span>
+                            </button>
+                        ` : `
+                            <button onclick="viewDocumentFromDashboard('${r.receiptNo}', 'RECEIPT')" 
+                                class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs font-bold py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 min-h-[42px]">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Resit PDF & WhatsApp</span>
+                            </button>
+                        `}
+                        <button onclick="openDeleteModal('${r.receiptNo}')" 
+                            class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 text-xs font-bold px-3.5 py-2.5 rounded-xl transition flex items-center justify-center min-h-[42px]"
+                            title="Padam rekod ini">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                mobileFragment.appendChild(card);
+            });
+            tbody.appendChild(fragment);
+            if (mobileContainer) mobileContainer.appendChild(mobileFragment);
+        }
+
+        function openDeleteModal(receiptNo) {
+            const record = registrations.find(r => r.receiptNo === receiptNo);
+            if (!record) return;
+            pendingDeleteReceiptNo = receiptNo;
+            document.getElementById('deleteStudentNameLabel').textContent = record.studentName;
+            document.getElementById('deleteReceiptNoLabel').textContent = record.receiptNo;
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteConfirmModal').classList.add('hidden');
+            pendingDeleteReceiptNo = null;
+        }
+
+        async function confirmDeleteRecord() {
+            if (!pendingDeleteReceiptNo) return;
+            const receiptNo = pendingDeleteReceiptNo;
+            const record = registrations.find(r => r.receiptNo === receiptNo);
+            const studentName = record ? record.studentName : receiptNo;
+
+            const btn = document.getElementById('btnConfirmDelete');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Memadam...</span>`;
+
+            registrations = registrations.filter(r => r.receiptNo !== receiptNo);
+            saveToLocalSafe('sksj_reg_2027', JSON.stringify(registrations));
+
+            if (!deletedReceiptNos.includes(receiptNo)) {
+                deletedReceiptNos.push(receiptNo);
+                saveToLocalSafe('sksj_deleted_2027', JSON.stringify(deletedReceiptNos));
+            }
+
+            if (googleSheetUrl) {
+                try {
+                    await fetch(googleSheetUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'DELETE_RECORD',
+                            receiptNo: receiptNo
+                        })
+                    });
+                } catch (err) {
+                    console.error('Ralat padam rekod di Sheets:', err);
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            closeDeleteModal();
+            renderDashboard();
+            showToast(`Rekod ${studentName} telah dipadam.`, 'success');
+        }
+
+        function openResetSystemModal() {
+            document.getElementById('resetSystemModal').classList.remove('hidden');
+        }
+
+        function closeResetSystemModal() {
+            document.getElementById('resetSystemModal').classList.add('hidden');
+        }
+
+        async function confirmResetSystem() {
+            const btn = document.getElementById('btnConfirmResetSystem');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Membersihkan...</span>`;
+
+            // Simpan semua nombor resit sedia ada ke senarai padam supaya tidak muncul semula jika Sheets belum dikemaskini
+            registrations.forEach(r => {
+                if (r && r.receiptNo && !deletedReceiptNos.includes(r.receiptNo)) {
+                    deletedReceiptNos.push(r.receiptNo);
+                }
+            });
+            saveToLocalSafe('sksj_deleted_2027', JSON.stringify(deletedReceiptNos));
+
+            registrations = [];
+            saveToLocalSafe('sksj_reg_2027', JSON.stringify([]));
+
+            if (googleSheetUrl) {
+                try {
+                    await fetch(googleSheetUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'CLEAR_ALL' })
+                    });
+                } catch (err) {
+                    console.error('Ralat kosongkan Sheets:', err);
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            closeResetSystemModal();
+            renderDashboard();
+            showToast('Sistem dikosongkan sepenuhnya! Nombor resit akan bermula dari SKSJ-2027-001.', 'success');
+        }
+
+        async function markAsPaidAndIssueReceipt(receiptNo) {
+            const idx = registrations.findIndex(r => r.receiptNo === receiptNo);
+            if (idx === -1) return;
+
+            const today = new Date();
+            const paidDateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+            registrations[idx].paymentStatus = 'LUNAS';
+            registrations[idx].paidDate = paidDateStr;
+            saveToLocalSafe('sksj_reg_2027', JSON.stringify(registrations));
+
+            // Kemaskini status di Google Sheets jika bersambung
+            if (googleSheetUrl) {
+                try {
+                    await fetch(googleSheetUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'MARK_PAID',
+                            receiptNo: receiptNo,
+                            paidDate: paidDateStr,
+                            record: registrations[idx]
+                        })
+                    });
+                } catch (err) {
+                    console.error('Ralat kemaskini Sheets:', err);
+                }
+            }
+
+            showToast(`Bayaran tunai untuk ${registrations[idx].studentName} disahkan! Resit rasmi dijana.`, 'success');
+            renderDashboard();
+
+            // Terus buka paparan Resit Rasmi A4 supaya guru boleh WhatsApp ke ibu bapa
+            openedFromDashboard = true;
+            renderDocumentA4(registrations[idx], 'RECEIPT');
+            switchTab('receipt');
+        }
+
+        function viewDocumentFromDashboard(receiptNo, mode) {
+            const record = registrations.find(r => r.receiptNo === receiptNo);
+            if (!record) return;
+            openedFromDashboard = true;
+            renderDocumentA4(record, mode);
+            switchTab('receipt');
+        }
+
+        async function syncFromGoogleSheets(silent = false) {
+            if (!googleSheetUrl) {
+                if (!silent) showToast('Sila tetapkan URL Google Sheets di tab Tetapan dahulu.', 'info');
+                return;
+            }
+            const btn = document.getElementById('btnSyncSheets');
+            if (btn) btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Memuat...</span>`;
+
+            try {
+                const response = await fetch(googleSheetUrl);
+                const data = await response.json();
+                if (Array.isArray(data)) {
+                    registrations = data.filter(item => item && typeof item === 'object' && item.studentName && !deletedReceiptNos.includes(item.receiptNo));
+                    saveToLocalSafe('sksj_reg_2027', JSON.stringify(registrations));
+                    renderDashboard();
+                    if (!silent) showToast(`Berjaya segerak ${registrations.length} rekod dari Google Sheets!`, 'success');
+                }
+            } catch (err) {
+                if (!silent) showToast('Gagal memuat turun dari Sheets.', 'error');
+            } finally {
+                if (btn) btn.innerHTML = `<i class="fas fa-sync-alt"></i> <span>Segerak Sheets</span>`;
+            }
+        }
+
+        function exportToCSV() {
+            if (registrations.length === 0) {
+                showToast('Tiada data untuk dieksport.', 'error');
+                return;
+            }
+            const headers = ['No Rujukan', 'Tarikh Daftar', 'Nama Murid', 'Tahun', 'Kelas', 'No Tel Penjaga', 'Item Dipilih', 'Jumlah (RM)', 'Status Bayaran', 'Tarikh Bayar Tunai', 'Guru Kelas', 'Guru Pendamping'];
+            const rows = registrations.map(r => [
+                r.receiptNo,
+                r.date,
+                `"${r.studentName}"`,
+                r.studentYear,
+                r.studentClass,
+                `"'${r.parentPhone}"`,
+                `"${r.itemsSummary}"`,
+                Number(r.totalAmount).toFixed(2),
+                r.paymentStatus,
+                r.paidDate || '-',
+                `"${r.teacherName}"`,
+                `"${r.assistantTeacher || '-'}"`
+            ]);
+
+            const csvString = "\uFEFF" + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `Rekod_PIBG_SKSJ_2027_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Fail Excel/CSV berjaya dimuat turun!', 'success');
+        }
+
+        // ==========================================
+        // 9. TETAPAN GOOGLE SHEETS
+        // ==========================================
+        function updateSheetStatusBadge() {
+            const el = document.getElementById('statSheetStatus');
+            if (googleSheetUrl) {
+                el.textContent = 'Bersambung (Google Sheets)';
+                el.className = 'text-sm font-bold text-emerald-600 mt-1';
+            } else {
+                el.textContent = 'Simulasi Tempatan';
+                el.className = 'text-sm font-bold text-amber-600 mt-1';
+            }
+        }
+
+        async function saveSheetUrl() {
+            const url = document.getElementById('googleSheetUrlInput').value.trim();
+            googleSheetUrl = url;
+            saveToLocalSafe('sksj_sheet_url_2027', url);
+            updateSheetStatusBadge();
+            if (url) {
+                showToast('URL disimpan! Menyegerak data...', 'info');
+                await syncFromGoogleSheets();
+            } else {
+                showToast('URL dikosongkan.', 'info');
+            }
+        }
+
+        function copyAppsScript() {
+            const code = document.getElementById('appsScriptCode').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Kod Google Apps Script berjaya disalin!', 'success');
+        }
+    </script>
+</body>
+</html>
